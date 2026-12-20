@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "dgSpecHash": "xcSpPXLwaDo=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\ING. Dr.Ahmed Brahim\\OneDrive\\Desktop\\oyun.odev\\oyun.odev\\HafizaOyunu\\HafizaOyunu.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ING. Dr.Ahmed Brahim\\.nuget\\packages\\microsoft.data.sqlite\\9.0.23\\microsoft.data.sqlite.9.0.23.nupkg.sha512",
+    "C:\\Users\\ING. Dr.Ahmed Brahim\\.nuget\\packages\\microsoft.data.sqlite.core\\9.0.23\\microsoft.data.sqlite.core.9.0.23.nupkg.sha512",
+    "C:\\Users\\ING. Dr.Ahmed Brahim\\.nuget\\packages\\sqlitepclraw.bundle_e_sqlite3\\2.1.13\\sqlitepclraw.bundle_e_sqlite3.2.1.13.nupkg.sha512",
+    "C:\\Users\\ING. Dr.Ahmed Brahim\\.nuget\\packages\\sqlitepclraw.core\\2.1.13\\sqlitepclraw.core.2.1.13.nupkg.sha512",
+    "C:\\Users\\ING. Dr.Ahmed Brahim\\.nuget\\packages\\sqlitepclraw.lib.e_sqlite3\\2.1.13\\sqlitepclraw.lib.e_sqlite3.2.1.13.nupkg.sha512",
+    "C:\\Users\\ING. Dr.Ahmed Brahim\\.nuget\\packages\\sqlitepclraw.provider.e_sqlite3\\2.1.13\\sqlitepclraw.provider.e_sqlite3.2.1.13.nupkg.sha512",
+    "C:\\Users\\ING. Dr.Ahmed Brahim\\.nuget\\packages\\winforms.datavisualization\\1.10.2\\winforms.datavisualization.1.10.2.nupkg.sha512"
+  ],
+  "logs": []
+}
