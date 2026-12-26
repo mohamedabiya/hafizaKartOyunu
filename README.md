@@ -1,43 +1,55 @@
-[README.md](https://github.com/user-attachments/files/36619298/README.md)
-# hafizaKartOyunu# Hafıza Kartı Eşleştirme
+# Hafıza Kartı Eşleştirme
 
-C# WinForms + SQLite ile geliştirilmiş, seviyeli ve puanlı bir hafıza kartı oyunu.
-
-## Özellikler (ödev gereksinimleri)
-
-| Gereksinim | Karşılığı |
-|---|---|
-| Kayıt / giriş | `LoginForm` – kullanıcı adı + şifre (PBKDF2 ile tuzlu hash) |
-| Seviye ve puan | 5 seviye (4x3 → 6x5), kombo + süre bonusu, seviye çarpanı; seviye kazanınca sıradaki açılır |
-| Veritabanı | SQLite (`Microsoft.Data.Sqlite`), `Users` ve `Scores` tabloları |
-| 4+ form ve veri alışverişi | `LoginForm`, `MainForm`, `GameForm`, `ResultForm`, `ScoreboardForm`, `SettingsForm` |
-| Menü | `MenuStrip`: Oyun / Skorlar / Araçlar / Yardım |
-| Dosyalama | Ayarlar `settings.json`, oyun günlüğü `oyun_gunlugu.txt`, skorları CSV'ye aktarma, sonucu `.txt` kaydetme |
-| Grafik (Chart) | Puan değişimi (çizgi) ve seviye başına en yüksek puan (sütun) |
-
-## Form akışı
-
-```
-LoginForm --(User)--> MainForm --(User, LevelInfo, AppSettings)--> GameForm
-                         ^                                            |
-                         |<-------------(GameResult)-------------------+
-                         |--(User, GameResult, rekor/kilit bilgisi)--> ResultForm --(ResultAction)--> MainForm
-                         |--(User, AppSettings)--> ScoreboardForm
-                         |--(AppSettings)--> SettingsForm --(yeni AppSettings)--> MainForm
-```
+C# Windows Forms ve SQLite ile yapılmış bir hafıza oyunu.
 
 ## Çalıştırma
 
-Gereken: .NET 10 SDK (Windows).
+Gerekenler: Windows ve .NET 10 SDK. İlk derlemede paket indirmek için internet gerekir.
 
 ```
 cd HafizaOyunu
 dotnet run
 ```
 
-Veriler `%APPDATA%\HafizaOyunu\` klasöründe tutulur (`hafiza.db`, `settings.json`, `oyun_gunlugu.txt`).
+## Nasıl oynanır?
 
-## Oynanış
+1. Kayıt ol veya giriş yap.
+2. Ana ekrandan bir seviye seç.
+3. Kartlara tıklayıp aynı sembollü çiftleri bul.
+4. Süre dolmadan bütün çiftleri bulursan sıradaki seviye açılır.
 
-Kartlara tıklayıp aynı şekil ve renkteki çiftleri bul. Üst üste eşleşmeler kombo bonusu verir,
-yanlış eşleşme 5 puan götürür, süre dolmadan bitirirsen kalan saniye başına bonus alırsın.
+Puan: her eşleşme +100, her yanlış -5 (puan sıfırın altına inmez). Kazanırsan kalan her saniye için +5 bonus alırsın.
+Süre dolan oyunların puanı da kaydedilir; yarıda kapatılan oyun kaydedilmez.
+
+| Seviye | Kart düzeni (sütun x satır) | Süre |
+|---|---|---|
+| 1 | 4x3 | 90 sn |
+| 2 | 4x4 | 100 sn |
+| 3 | 5x4 | 110 sn |
+| 4 | 6x4 | 120 sn |
+| 5 | 6x5 | 150 sn |
+
+## Dosyalar
+
+| Dosya | Görevi |
+|---|---|
+| `Program.cs` | Programın başlangıcı |
+| `GirisForm.cs` | Giriş ve kayıt |
+| `AnaForm.cs` | Menü ve seviye seçimi |
+| `OyunForm.cs` | Oyun ekranı |
+| `SkorForm.cs` | Kullanıcının en yüksek puanı |
+| `Veritabani.cs` | Veritabanı işlemleri |
+
+## Formlar arası veri alışverişi
+
+- `GirisForm` → `AnaForm`: kullanıcı adı
+- `AnaForm` → `OyunForm`: seviye numarası
+- `OyunForm` → `AnaForm`: puan ve kazanma durumu
+- `AnaForm` → `SkorForm`: kullanıcı adı
+
+## Veritabanı
+
+Veriler `oyun.db` adlı SQLite dosyasında tutulur.
+
+- `Kullanicilar`: ad, şifre özeti, açık olan en yüksek seviye
+- `Skorlar`: ad, seviye, puan, tarih
